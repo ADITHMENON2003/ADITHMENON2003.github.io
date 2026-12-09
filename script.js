@@ -1,7 +1,7 @@
 const phrases = [
-  'Designing JWT-secured REST APIs (Spring Boot, Node.js/Express)',
-  'Building full-stack web apps (React, Django, MongoDB)',
-  'Deploying ML-powered web applications (Flask, scikit-learn)'
+  'Software Developer (Fresher) — Backend & Full-Stack',
+  'Java (Spring Boot) • MERN Stack • Python (Django / Flask)',
+  'Immediately Available for Internships & SDE Roles'
 ];
 
 const typedEl = document.getElementById('typedText');
@@ -10,12 +10,13 @@ let charIdx = 0;
 let deleting = false;
 
 function typeLoop() {
+  if (!typedEl) return;
   const current = phrases[phraseIdx];
   if (!deleting) {
     typedEl.textContent = current.slice(0, ++charIdx);
     if (charIdx === current.length) {
       deleting = true;
-      setTimeout(typeLoop, 1800);
+      setTimeout(typeLoop, 1600);
       return;
     }
     setTimeout(typeLoop, 38);
@@ -31,44 +32,7 @@ function typeLoop() {
   }
 }
 
-if (typedEl) {
-  typeLoop();
-}
-
-// Mobile menu toggle
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-}
-
-// Project category filtering
-const filterButtons = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const filter = btn.dataset.filter;
-    filterButtons.forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    projectCards.forEach((card) => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('hidden', !match);
-    });
-  });
-});
+typeLoop();
 
 // Copy email button
 const copyEmailBtn = document.getElementById('copyEmailBtn');
@@ -78,7 +42,7 @@ if (copyEmailBtn && copyToast) {
   copyEmailBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText('adithmenon12b@gmail.com');
-      copyToast.textContent = 'Email copied to clipboard!';
+      copyToast.textContent = 'Email copied: adithmenon12b@gmail.com';
     } catch {
       copyToast.textContent = 'Email: adithmenon12b@gmail.com';
     }
@@ -87,6 +51,37 @@ if (copyEmailBtn && copyToast) {
     }, 2500);
   });
 }
+
+// Simple scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('visible'));
+}
+
+// Active navbar link on scroll
+const sections = document.querySelectorAll('main section[id]');
+window.addEventListener('scroll', () => {
+  const scrollPos = window.scrollY + 100;
+  sections.forEach((sec) => {
+    const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+    if (!link) return;
+    const inView = scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight;
+    link.classList.toggle('active', inView);
+  });
+});
 
 // Footer year
 const yearEl = document.getElementById('year');
